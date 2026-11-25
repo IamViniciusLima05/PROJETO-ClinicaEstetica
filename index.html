@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ateliê Íris Estética | Agendamento e Equipe de Maquiagem</title>
+  <meta name="description" content="Agende procedimentos estéticos e reserve uma equipe de maquiagem profissional para o seu evento.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="#" aria-label="Ateliê Íris, início">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="20" r="8" fill="currentColor"/><circle cx="23" cy="17" r="2.5" fill="#fbf3f0"/></svg>
+      <span><strong>Ateliê Íris</strong><small>estética &amp; maquiagem</small></span>
+    </a>
+    <nav class="abas" aria-label="Seções">
+      <button class="aba ativa" data-aba="procedimentos">Procedimentos</button>
+      <button class="aba" data-aba="equipe">Equipe para eventos</button>
+      <button class="aba" data-aba="agenda">Minha agenda <span class="contador" id="contador">0</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =================== PROCEDIMENTOS =================== -->
+    <section id="procedimentos" class="painel">
+      <div class="intro">
+        <h1>Cuidado com hora marcada.</h1>
+        <p>Escolha o procedimento, a profissional e o melhor horário para você.</p>
+      </div>
+
+      <div class="grade">
+        <form id="form-proc" class="etapas" novalidate>
+          <section class="etapa">
+            <h2><span>1</span> Procedimento</h2>
+            <div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoria"></div>
+            <div class="procs" id="procs"></div>
+          </section>
+
+          <section class="etapa">
+            <h2><span>2</span> Profissional</h2>
+            <div class="profs" id="profs"><p class="vazio">Escolha um procedimento primeiro.</p></div>
+          </section>
+
+          <section class="etapa">
+            <h2><span>3</span> Data e horário</h2>
+            <div class="dias" id="dias"></div>
+            <div class="horarios" id="horarios"></div>
+          </section>
+
+          <section class="etapa">
+            <h2><span>4</span> Seus dados</h2>
+            <div class="campos">
+              <label>Nome completo<input type="text" id="p-nome" autocomplete="name" required></label>
+              <label>WhatsApp<input type="tel" id="p-tel" class="mascara-tel" autocomplete="tel" placeholder="(51) 99999-9999" required></label>
+              <label class="largo"><span>Alguma alergia ou observação? <small>(opcional)</small></span><input type="text" id="p-obs" maxlength="140"></label>
+            </div>
+          </section>
+        </form>
+
+        <aside class="cartao-resumo" aria-live="polite">
+          <h2>Seu agendamento</h2>
+          <ul class="linhas" id="resumo-proc"></ul>
+          <div class="total"><span>Valor</span><strong id="total-proc">R$ 0,00</strong></div>
+          <p class="erro" id="erro-proc" role="alert"></p>
+          <button class="btn btn--cheio" type="submit" form="form-proc">Confirmar horário</button>
+          <p class="nota">Cancelamento gratuito até 24h antes.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =================== EQUIPE PARA EVENTOS =================== -->
+    <section id="equipe" class="painel" hidden>
+      <div class="intro">
+        <h1>Equipe de maquiagem para o seu grande dia.</h1>
+        <p>Casamentos, formaturas e eventos: calculamos a equipe ideal para todas ficarem prontas no horário.</p>
+      </div>
+
+      <div class="grade">
+        <form id="form-evento" class="etapas" novalidate>
+          <section class="etapa">
+            <h2><span>1</span> O evento</h2>
+            <div class="tipos" id="tipos"></div>
+            <div class="campos">
+              <label>Data do evento<input type="date" id="e-data" required></label>
+              <label>Todas prontas até<input type="time" id="e-pronto" value="15:00" step="900" required></label>
+            </div>
+            <p class="disponibilidade" id="disponibilidade"></p>
+          </section>
+
+          <section class="etapa">
+            <h2><span>2</span> Pessoas e serviços</h2>
+            <div class="contador-pessoas">
+              <span>Quantas pessoas serão maquiadas?</span>
+              <div class="stepper">
+                <button type="button" data-passo="-1" aria-label="Diminuir">−</button>
+                <output id="e-pessoas">6</output>
+                <button type="button" data-passo="1" aria-label="Aumentar">+</button>
+              </div>
+            </div>
+            <div class="opcoes">
+              <label class="opcao"><input type="checkbox" id="e-penteado" checked><span><b>Penteado</b><small>+ R$ 150 por pessoa</small></span></label>
+              <label class="opcao"><input type="checkbox" id="e-cilios"><span><b>Cílios postiços</b><small>+ R$ 40 por pessoa</small></span></label>
+              <label class="opcao"><input type="checkbox" id="e-noiva"><span><b>Inclui noiva ou debutante</b><small>Maquiagem e penteado exclusivos com teste, R$ 1.200</small></span></label>
+            </div>
+          </section>
+
+          <section class="etapa">
+            <h2><span>3</span> Local</h2>
+            <div class="opcoes opcoes--lado">
+              <label class="opcao"><input type="radio" name="local" value="estudio" checked><span><b>No ateliê</b><small>Sem taxa</small></span></label>
+              <label class="opcao"><input type="radio" name="local" value="domicilio"><span><b>No local do evento</b><small>R$ 90 por profissional</small></span></label>
+            </div>
+            <label class="campo-endereco" id="campo-endereco" hidden>Endereço do evento<input type="text" id="e-endereco" placeholder="Rua, número, bairro e cidade"></label>
+          </section>
+
+          <section class="etapa">
+            <h2><span>4</span> Contato</h2>
+            <div class="campos">
+              <label>Nome<input type="text" id="e-nome" autocomplete="name" required></label>
+              <label>WhatsApp<input type="tel" id="e-tel" class="mascara-tel" autocomplete="tel" placeholder="(51) 99999-9999" required></label>
+            </div>
+          </section>
+        </form>
+
+        <aside class="cartao-resumo cartao-resumo--escuro" aria-live="polite">
+          <h2>Sua equipe</h2>
+          <div class="equipe-visual" id="equipe-visual"></div>
+          <ul class="linhas" id="resumo-evento"></ul>
+          <div class="total"><span>Orçamento</span><strong id="total-evento">R$ 0,00</strong></div>
+          <p class="sinal" id="sinal"></p>
+          <p class="erro" id="erro-evento" role="alert"></p>
+          <button class="btn btn--claro" type="submit" form="form-evento">Reservar equipe</button>
+          <p class="nota">A data fica garantida após o pagamento do sinal de 30%.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =================== MINHA AGENDA =================== -->
+    <section id="agenda" class="painel" hidden>
+      <div class="intro"><h1>Minha agenda</h1><p>Procedimentos e reservas feitos neste aparelho.</p></div>
+      <div class="lista" id="lista-agenda"></div>
+    </section>
+  </main>
+
+  <dialog id="modal" class="modal">
+    <h2 id="modal-titulo">Tudo certo!</h2>
+    <p id="modal-texto"></p>
+    <div class="modal__acoes">
+      <a id="modal-whats" class="btn btn--whats" target="_blank" rel="noopener">Enviar para o WhatsApp do ateliê</a>
+      <button class="btn btn--linha" id="modal-fechar">Fechar</button>
+    </div>
+  </dialog>
+
+  <footer class="rodape">
+    <p>Ateliê Íris Estética · Av. Exemplo, 500, sala 12 · Ter a Sáb, 9h às 19h</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
